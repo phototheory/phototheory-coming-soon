@@ -1,0 +1,1225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ec">
+
+  <meta name="description" content="PHOTOTHEORY is a modern photography workspace. Manage studios, clients, projects, galleries and proofing. Coming soon.">
+
+  <meta property="og:title" content="PHOTOTHEORY | Photography, intelligently connected.">
+  <meta property="og:description" content="A better photography workspace is coming. Discover PHOTOTHEORY.">
+  <meta property="og:type" content="website">
+
+  <title>PHOTOTHEORY — Photography, intelligently connected.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f5f2ec;
+      --green: #34483b;
+      --gold: #b9a486;
+      --muted: #77766d;
+      --line: rgba(52,72,59,.17);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--green);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* INTRO LOADER */
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: var(--cream);
+      animation: loaderOut 1s 1.2s forwards;
+    }
+
+    .loader-name {
+      font: 400 clamp(24px, 5vw, 44px) var(--serif);
+      letter-spacing: .18em;
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes loaderOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes imageZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.09); }
+    }
+
+    @keyframes scroll {
+      0% {
+        transform: translateY(-8px);
+        opacity: 0;
+      }
+      50% { opacity: 1; }
+      100% {
+        transform: translateY(9px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; }
+    }
+
+    /* ANNOUNCEMENT */
+
+    .announcement {
+      text-align: center;
+      background: var(--green);
+      color: var(--cream);
+      padding: 10px 16px;
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    /* HEADER */
+
+    header {
+      min-height: 88px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 400 22px var(--serif);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      top: 3px;
+      right: 3px;
+    }
+
+    .brand-name {
+      font: 500 16px var(--serif);
+      letter-spacing: .15em;
+    }
+
+    .brand-tag {
+      display: block;
+      margin-top: 4px;
+      font-size: 7px;
+      letter-spacing: .18em;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    nav a {
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--green);
+      padding: 12px 20px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 690px;
+      padding: 90px 7% 85px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 58%;
+      animation: fadeUp 1s .2s both;
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font: 400 clamp(58px, 8vw, 112px)/.98 var(--serif);
+      letter-spacing: -.055em;
+    }
+
+    h1 em {
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .hero-description {
+      max-width: 390px;
+      margin-top: 32px;
+      font-size: 13px;
+      line-height: 2;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 40px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 23px;
+      background: var(--green);
+      color: var(--cream);
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      transition: background .3s, transform .3s;
+    }
+
+    .button:hover {
+      background: #526957;
+      transform: translateY(-3px);
+    }
+
+    .text-link {
+      font-size: 10px;
+      letter-spacing: .1em;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 6px;
+    }
+
+    .hero-image {
+      position: absolute;
+      width: 35%;
+      height: 490px;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      overflow: hidden;
+      animation: fadeUp 1.3s .3s both;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: imageZoom 12s ease-in-out infinite alternate;
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+      font-size: 8px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .vertical-note {
+      position: absolute;
+      right: 3%;
+      top: 50%;
+      writing-mode: vertical-rl;
+      font-size: 8px;
+      letter-spacing: .22em;
+      color: var(--muted);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 32px;
+      left: 7%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+    }
+
+    .scroll-line {
+      height: 35px;
+      width: 1px;
+      background: var(--gold);
+      overflow: hidden;
+    }
+
+    .scroll-line::after {
+      content: "";
+      display: block;
+      height: 100%;
+      background: var(--green);
+      animation: scroll 1.5s infinite;
+    }
+
+    /* INTRO */
+
+    .intro {
+      padding: 125px 10%;
+      background: #ebe7de;
+      text-align: center;
+    }
+
+    .section-number {
+      font-size: 9px;
+      letter-spacing: .25em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .intro h2 {
+      max-width: 790px;
+      margin: 28px auto;
+      font: 400 clamp(36px, 5.4vw, 70px)/1.2 var(--serif);
+    }
+
+    .intro h2 em {
+      color: var(--gold);
+    }
+
+    .intro p {
+      max-width: 470px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    /* FEATURES */
+
+    .features {
+      padding: 120px 7%;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 60px;
+      gap: 30px;
+    }
+
+    .section-heading h2 {
+      font: 400 clamp(38px, 5vw, 65px)/1.1 var(--serif);
+      margin-top: 18px;
+    }
+
+    .section-heading p {
+      max-width: 260px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feature {
+      min-height: 225px;
+      padding: 32px 19px;
+      border-right: 1px solid var(--line);
+      transition: background .4s, transform .4s;
+    }
+
+    .feature:last-child {
+      border-right: none;
+    }
+
+    .feature:hover {
+      background: #ebe7de;
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font: 400 30px var(--serif);
+      color: var(--gold);
+      margin-bottom: 45px;
+    }
+
+    .feature h3 {
+      font: 400 19px var(--serif);
+      margin-bottom: 12px;
+    }
+
+    .feature p {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* PHOTOGRAPHY SHOWCASE */
+
+    .showcase {
+      padding: 40px 7% 130px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .showcase-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .showcase-item img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      transition: transform .9s;
+    }
+
+    .showcase-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .showcase-item:nth-child(2) img {
+      height: 470px;
+    }
+
+    .showcase-caption {
+      padding-top: 16px;
+      font: 400 16px var(--serif);
+    }
+
+    .showcase-caption span {
+      display: block;
+      font: 9px var(--sans);
+      color: var(--muted);
+      margin-top: 7px;
+      letter-spacing: .1em;
+    }
+
+    /* LAUNCH */
+
+    .launch {
+      padding: 120px 7%;
+      background: var(--green);
+      color: var(--cream);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .launch::before,
+    .launch::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(245,242,236,.12);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    .launch::after {
+      width: 520px;
+      height: 520px;
+    }
+
+    .launch-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .launch .section-number {
+      color: var(--gold);
+    }
+
+    .launch h2 {
+      font: 400 clamp(46px, 7vw, 88px)/1.1 var(--serif);
+      margin: 28px 0;
+    }
+
+    .launch h2 em {
+      color: var(--gold);
+    }
+
+    .launch p {
+      font-size: 11px;
+      color: rgba(245,242,236,.68);
+      letter-spacing: .12em;
+      line-height: 2;
+    }
+
+    .launch-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 38px;
+      border: 1px solid rgba(245,242,236,.3);
+      padding: 14px 22px;
+      font-size: 9px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      height: 7px;
+      width: 7px;
+      border-radius: 50%;
+      background: #b9a486;
+      box-shadow: 0 0 12px #b9a486;
+      animation: pulse 1.8s infinite;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 55px 7% 25px;
+      background: #ebe7de;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+      gap: 30px;
+    }
+
+    .footer-message {
+      font: 400 27px var(--serif);
+      margin-top: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .footer-links a {
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 25px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .08em;
+      gap: 20px;
+    }
+
+    /* SCROLL REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ACCESSIBILITY */
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* TABLET */
+
+    @media(max-width: 900px) {
+      .hero {
+        min-height: 640px;
+      }
+
+      .hero-content {
+        width: 65%;
+      }
+
+      .hero-image {
+        width: 34%;
+        right: 5%;
+        height: 390px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .feature:nth-child(3) {
+        border-right: none;
+      }
+
+      .feature:nth-child(n+4) {
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 650px) {
+      header {
+        min-height: 72px;
+        padding: 0 6%;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .nav-cta {
+        padding: 10px 13px;
+        font-size: 8px;
+      }
+
+      .hero {
+        display: block;
+        padding: 75px 7% 80px;
+        min-height: auto;
+      }
+
+      .hero-content {
+        width: 100%;
+      }
+
+      h1 {
+        font-size: clamp(57px, 13vw, 84px);
+      }
+
+      .hero-description {
+        max-width: 320px;
+      }
+
+      .hero-image {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 85%;
+        height: 390px;
+        margin: 55px 0 0 auto;
+      }
+
+      .vertical-note,
+      .scroll-indicator {
+        display: none;
+      }
+
+      .intro {
+        padding: 90px 8%;
+      }
+
+      .features {
+        padding: 85px 7%;
+      }
+
+      .section-heading {
+        display: block;
+        margin-bottom: 38px;
+      }
+
+      .section-heading p {
+        margin-top: 18px;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature {
+        min-height: 190px;
+      }
+
+      .feature:nth-child(odd) {
+        border-right: 1px solid var(--line);
+      }
+
+      .feature:nth-child(even) {
+        border-right: none;
+      }
+
+      .feature:nth-child(3) {
+        border-right: 1px solid var(--line);
+      }
+
+      .feature:nth-child(n+3) {
+        border-top: 1px solid var(--line);
+      }
+
+      .feature-icon {
+        margin-bottom: 30px;
+      }
+
+      .showcase {
+        padding: 10px 7% 90px;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .showcase-item:nth-child(2) {
+        grid-column: span 2;
+        grid-row: 1;
+      }
+
+      .showcase-item img,
+      .showcase-item:nth-child(2) img {
+        height: 260px;
+      }
+
+      .launch {
+        padding: 95px 7%;
+      }
+
+      .launch::before {
+        width: 240px;
+        height: 240px;
+      }
+
+      .launch::after {
+        width: 330px;
+        height: 330px;
+      }
+
+      .footer-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- INTRO LOADER -->
+
+  <div class="loader">
+    <div class="loader-name">PHOTOTHEORY</div>
+  </div>
+
+  <!-- TOP ANNOUNCEMENT -->
+
+  <div class="announcement">
+    A new chapter in photography is coming soon
+  </div>
+
+  <!-- HEADER -->
+
+  <header>
+    <a class="brand" href="#home" aria-label="PHOTOTHEORY home">
+      <div class="brand-mark">P</div>
+
+      <div>
+        <div class="brand-name">PHOTOTHEORY</div>
+        <span class="brand-tag">YOUR PHOTOGRAPHY WORKSPACE</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#vision">Our vision</a>
+      <a href="#workspace">Workspace</a>
+      <a href="#showcase">Experience</a>
+      <a class="nav-cta" href="#contact">Stay connected ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          A new perspective on photography
+        </div>
+
+        <h1>
+          Photography,<br>
+          <em>intelligently</em><br>
+          connected.
+        </h1>
+
+        <p class="hero-description">
+          Every studio has a story. Every photograph has a purpose.
+          We're bringing the entire photography workflow into one
+          thoughtful, beautifully connected workspace.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#workspace" class="button">
+            Discover the vision <span>↗</span>
+          </a>
+
+          <a href="#launch" class="text-link">
+            Launching soon
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85"
+          alt="Editorial wedding photography"
+        >
+
+        <div class="image-label">
+          A workspace for visual storytellers
+        </div>
+
+      </div>
+
+      <div class="vertical-note">
+        CREATED FOR THE ART OF PHOTOGRAPHY
+      </div>
+
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        Scroll to explore
+      </div>
+
+    </section>
+
+    <!-- ANNOUNCEMENT / VISION -->
+
+    <section class="intro reveal" id="vision">
+
+      <div class="section-number">
+        01 / A different perspective
+      </div>
+
+      <h2>
+        Less time managing.
+        More time creating <em>what matters.</em>
+      </h2>
+
+      <p>
+        Photography is more than capturing moments. It's managing people,
+        projects, memories and meaningful experiences. PHOTOTHEORY is being
+        designed to bring those pieces together.
+      </p>
+
+    </section>
+
+    <!-- PRODUCT PREVIEW -->
+
+    <section class="features" id="workspace">
+
+      <div class="section-heading reveal">
+
+        <div>
+          <div class="section-number">
+            02 / One connected workspace
+          </div>
+
+          <h2>
+            Everything in<br>
+            its right place.
+          </h2>
+        </div>
+
+        <p>
+          A thoughtfully connected environment for photographers,
+          creative studios and their clients.
+        </p>
+
+      </div>
+
+      <div class="feature-grid reveal">
+
+        <article class="feature">
+          <div class="feature-icon">01</div>
+          <h3>Studios</h3>
+          <p>
+            Bring your photography business and team together.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">02</div>
+          <h3>Clients</h3>
+          <p>
+            Keep client relationships and details organised.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">03</div>
+          <h3>Projects</h3>
+          <p>
+            Manage creative work from planning to delivery.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">04</div>
+          <h3>Galleries</h3>
+          <p>
+            Share photographs through beautiful online galleries.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-icon">05</div>
+          <h3>Proofing</h3>
+          <p>
+            Make photo selections and approvals easier for clients.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PHOTOGRAPHY SHOWCASE -->
+
+    <section class="showcase" id="showcase">
+
+      <div class="section-heading reveal">
+
+        <div>
+          <div class="section-number">
+            03 / The visual experience
+          </div>
+
+          <h2>
+            Made for the<br>
+            beautiful details.
+          </h2>
+        </div>
+
+        <p>
+          A creative workspace should feel as considered as the
+          photographs it helps organise.
+        </p>
+
+      </div>
+
+      <div class="showcase-grid">
+
+        <article class="showcase-item reveal">
+
+          <img
+            src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85"
+            alt="Wedding photography detail"
+            loading="lazy"
+          >
+
+          <div class="showcase-caption">
+            The moments
+            <span>STORIES WORTH KEEPING</span>
+          </div>
+
+        </article>
+
+        <article class="showcase-item reveal">
+
+          <img
+            src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85"
+            alt="Wedding editorial photography"
+            loading="lazy"
+          >
+
+          <div class="showcase-caption">
+            The experience
+            <span>THOUGHTFULLY CONNECTED</span>
+          </div>
+
+        </article>
+
+        <article class="showcase-item reveal">
+
+          <img
+            src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=85"
+            alt="Wedding photography atmosphere"
+            loading="lazy"
+          >
+
+          <div class="showcase-caption">
+            The memories
+            <span>BEYOND THE PHOTOGRAPH</span>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- LAUNCH ANNOUNCEMENT -->
+
+    <section class="launch" id="launch">
+
+      <div class="launch-content reveal">
+
+        <div class="section-number">
+          04 / The beginning of something new
+        </div>
+
+        <h2>
+          Something<br>
+          <em>thoughtful</em> is coming.
+        </h2>
+
+        <p>
+          WE'RE BUILDING THE FUTURE OF YOUR PHOTOGRAPHY WORKSPACE.
+          <br>
+          THE JOURNEY STARTS SOON.
+        </p>
+
+        <div class="launch-status">
+          <span class="status-dot"></span>
+          Currently in development · Launching soon
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer id="contact">
+
+    <div class="footer-top">
+
+      <div>
+        <div class="brand-name">
+          PHOTOTHEORY
+        </div>
+
+        <p class="footer-message">
+          Photography, intelligently connected.
+        </p>
+      </div>
+
+      <div class="footer-links">
+
+        <a
+          href="https://www.instagram.com/photo.theoryy/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow PHOTOTHEORY on Instagram"
+        >
+          Instagram ↗
+        </a>
+
+        <a
+          href="mailto:photo.theoryy@gmail.com"
+          aria-label="Email PHOTOTHEORY"
+        >
+          Contact ↗
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="year"></span> PHOTOTHEORY. All rights reserved.
+      </span>
+
+      <span>
+        BUILT FOR THE ART OF PHOTOGRAPHY.
+      </span>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Automatically update copyright year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    // Reveal sections when they enter the viewport
+
+    const revealElements =
+      document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+
+          entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+
+              observer.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.12
+        }
+      );
+
+      revealElements.forEach((element) => {
+        observer.observe(element);
+      });
+
+    } else {
+
+      revealElements.forEach((element) => {
+        element.classList.add("visible");
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
