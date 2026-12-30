@@ -647,6 +647,33 @@
       gap: 20px;
     }
 
+    .footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-legal a {
+      color: var(--muted);
+      transition: color .3s;
+    }
+
+    .footer-legal a:hover {
+      color: var(--green);
+    }
+
+    .footer-legal a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    @media(max-width: 650px) {
+      .footer-legal {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    }
+
     /* SCROLL REVEAL */
 
     .reveal {
@@ -1240,6 +1267,11 @@
       <span>
         © <span id="year"></span> PHOTOTHEORY. All rights reserved.
       </span>
+
+      <nav class="footer-legal" aria-label="Legal">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
 
       <span>
         BUILT FOR THE ART OF PHOTOGRAPHY.
