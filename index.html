@@ -585,6 +585,8 @@
       margin-top: 12px;
     }
 
+    /* SOCIAL ICONS ONLY */
+
     .footer-links {
       display: flex;
       align-items: center;
@@ -594,33 +596,40 @@
     .footer-links a {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      font-size: 9px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      transition: color .3s, transform .3s;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--green);
+      transition:
+        color .3s,
+        background .3s,
+        border-color .3s,
+        transform .3s;
     }
 
     .footer-links a:hover {
-      color: var(--gold);
-      transform: translateY(-2px);
+      color: var(--cream);
+      background: var(--green);
+      border-color: var(--green);
+      transform: translateY(-3px);
     }
 
     .footer-social-icon {
       width: 18px;
       height: 18px;
       display: block;
-      flex: 0 0 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .footer-social-icon--fill {
       fill: currentColor;
       stroke: none;
+    }
+
+    .footer-social-icon--outline {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .footer-links a:focus-visible {
@@ -841,6 +850,7 @@
 
       .footer-links {
         flex-wrap: wrap;
+        gap: 16px;
       }
 
       .footer-bottom {
@@ -946,7 +956,7 @@
 
     </section>
 
-    <!-- ANNOUNCEMENT / VISION -->
+    <!-- VISION -->
 
     <section class="intro reveal" id="vision">
 
@@ -967,7 +977,7 @@
 
     </section>
 
-    <!-- PRODUCT PREVIEW -->
+    <!-- WORKSPACE FEATURES -->
 
     <section class="features" id="workspace">
 
@@ -1160,54 +1170,65 @@
         </p>
       </div>
 
+      <!-- SOCIAL MEDIA AND EMAIL ICONS ONLY -->
+
       <div class="footer-links">
+
+        <!-- LINKEDIN -->
 
         <a
           href="https://www.linkedin.com/in/photo-theory/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Visit PHOTOTHEORY on LinkedIn"
+          aria-label="LinkedIn"
           title="LinkedIn"
         >
-          <svg class="footer-social-icon footer-social-icon--fill" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
           </svg>
-          LinkedIn
         </a>
+
+        <!-- X -->
 
         <a
           href="https://x.com/phototheoryy"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Visit PHOTOTHEORY on X"
+          aria-label="X"
           title="X"
         >
-          <svg class="footer-social-icon footer-social-icon--fill" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18.9 2H22l-6.78 7.75L23.2 22h-6.25l-4.9-7.62L5.4 22H2.27l7.25-8.29L1.8 2h6.4l4.43 6.96L18.9 2Zm-1.1 18h1.73L7.27 3.89H5.41L17.8 20Z"/>
           </svg>
-          X
         </a>
+
+        <!-- INSTAGRAM -->
 
         <a
           href="https://www.instagram.com/photo.theoryy/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Visit PHOTOTHEORY on Instagram"
+          aria-label="Instagram"
           title="Instagram"
         >
-          <svg class="footer-social-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="footer-social-icon footer-social-icon--outline" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="5"/>
             <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.5" cy="6.5" r=".8" class="footer-social-icon--fill"/>
+            <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
           </svg>
-          Instagram
         </a>
+
+        <!-- EMAIL -->
 
         <a
           href="mailto:photo.theoryy@gmail.com"
           aria-label="Email PHOTOTHEORY"
+          title="Email"
         >
-          Contact ↗
+          <svg class="footer-social-icon footer-social-icon--outline" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 7 9 7 9-7"/>
+          </svg>
         </a>
 
       </div>
