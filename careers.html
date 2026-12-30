@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="Careers at PHOTOTHEORY. Find out how to get in touch about future opportunities.">
+  <title>Careers | PHOTOTHEORY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --cream:#f5f2ec; --green:#34483b; --gold:#b9a486; --muted:#77766d; --line:rgba(52,72,59,.17); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--cream); color:var(--green); font-family:"DM Sans",Arial,sans-serif; line-height:1.8; }
+    main { width:min(900px,88%); margin:0 auto; padding:60px 0 70px; }
+    .brand { font:500 14px "Playfair Display",Georgia,serif; letter-spacing:.16em; text-decoration:none; color:var(--green); }
+    .eyebrow { margin-top:65px; color:var(--gold); font-size:10px; letter-spacing:.2em; text-transform:uppercase; }
+    h1 { margin:12px 0 18px; font:400 clamp(44px,7vw,76px)/1.12 "Playfair Display",Georgia,serif; }
+    h2 { margin:34px 0 8px; font:400 26px "Playfair Display",Georgia,serif; }
+    p,li { color:#62645c; font-size:14px; }
+    .lead { max-width:690px; font-size:16px; line-height:1.9; }
+    .content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:38px; }
+    .content-card { padding:25px; border:1px solid var(--line); background:rgba(235,231,222,.45); }
+    .content-card h2 { margin-top:0; }
+    a { color:var(--green); }
+    .action { display:inline-block; margin-top:24px; padding:13px 18px; background:var(--green); color:var(--cream); text-decoration:none; font-size:10px; letter-spacing:.13em; text-transform:uppercase; }
+    .back { display:inline-block; margin-top:40px; font-size:11px; letter-spacing:.1em; text-decoration:none; border-bottom:1px solid var(--gold); padding-bottom:5px; }
+    footer { width:min(900px,88%); margin:0 auto; border-top:1px solid var(--line); padding:20px 0 35px; color:var(--muted); font-size:10px; }
+    @media(max-width:650px) { .content-grid { grid-template-columns:1fr; } main { padding-top:42px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/index.html">PHOTOTHEORY</a>
+    <div class="eyebrow">WORK WITH US</div>
+    <h1>Help shape the future of photography workflows.</h1>
+    
+  <p class="lead">We are building PHOTOTHEORY and are interested in meeting thoughtful people who care about photography, design and useful software.</p>
+  <div class="content-grid">
+    <section class="content-card"><h2>Current openings</h2><p>There are no publicly listed vacancies at this time. We will update this page when specific roles become available.</p></section>
+    <section class="content-card"><h2>Areas of interest</h2><p>We may have future opportunities across software engineering, product design, customer experience, photography workflows and marketing.</p></section>
+  </div>
+  <h2>Introduce yourself</h2>
+  <p>If you would like to be considered for future opportunities, email <a href="mailto:photo.theoryy@gmail.com?subject=Careers%20at%20PHOTOTHEORY">photo.theoryy@gmail.com</a> with a short introduction, your area of interest and relevant work or portfolio links. Please do not send sensitive personal information.</p>
+  <p>Sending an email is an expression of interest, not an application for a currently open role or a guarantee of a response.</p>
+
+    <a class="back" href="/index.html">← BACK TO PHOTOTHEORY</a>
+  </main>
+  <footer>© <span id="year"></span> PHOTOTHEORY. All rights reserved.</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
