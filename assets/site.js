@@ -101,8 +101,11 @@
       const batch = jobs.slice(offset, offset + 45);
       const translated = await translateBatch(batch.map((job) => job.value), target);
       batch.forEach((job, index) => {
-        const value = translated[index];
-        if (typeof value !== "string") return;
+        const rawValue = translated[index];
+        if (typeof rawValue !== "string") return;
+        const decoder = document.createElement("textarea");
+        decoder.innerHTML = rawValue;
+        const value = decoder.value;
         if (job.kind === "text") job.node.nodeValue = value;
         else if (job.kind === "attribute") job.element.setAttribute(job.attribute, value);
         else if (job.kind === "title") document.title = value;
